@@ -144,8 +144,8 @@ function CustomCursor() {
 }
 
 // ─── CONSTANTS ───────────────────────────────────────────────────────────────
-const PHONE = "+917093525891";
-const WA_LINK = `https://wa.me/917093525891`;
+const PHONE = "917093525891";
+const WA_LINK = `https://wa.me/${PHONE}?text=${encodeURIComponent("Hi Aahnaa Technologies! I’d like to know more about your services.")}`;
 const MAIL = "aahnaatechnologies@gmail.com";
 
 // ─── UTILITY HOOKS ────────────────────────────────────────────────────────────
@@ -423,7 +423,7 @@ function Hero({ setPage }) {
       {/* Badge */}
       <div className="relative z-10 flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full px-4 py-2 mb-8 animate-fade-down">
         <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-lg shadow-cyan-400 flex-shrink-0" />
-        <span className="font-mono text-cyan-400 text-xs tracking-wide">Now Onboarding Students — Batch 2026</span>
+        <span className="font-mono text-cyan-400 text-xs tracking-wide">Now Onboarding B.Tech Students</span>
       </div>
 
       {/* Headline */}
@@ -435,7 +435,7 @@ function Hero({ setPage }) {
       </h1>
 
       <p className="relative z-10 max-w-lg text-slate-400 text-sm md:text-lg leading-relaxed mb-10 px-2">
-        We help B.Tech students build stunning portfolios, access deploy-ready projects, create interview-winning documentation, and generate ATS-optimized resumes — everything you need to land your dream role.
+        We help B.Tech students build stunning portfolios, access deploy-ready projects, create interview-ready documentation, and generate ATS-friendly resumes — everything you need to get ready for your dream role.
       </p>
 
       <div className="relative z-10 flex flex-col sm:flex-row gap-3 w-full max-w-sm sm:max-w-none sm:justify-center px-2">
@@ -447,7 +447,7 @@ function Hero({ setPage }) {
         <button onClick={() => setPage("resume")}
           className="w-full sm:w-auto px-8 py-4 rounded-xl border border-cyan-500/30 text-cyan-400 font-bold tracking-widest uppercase text-xs hover:bg-cyan-500/10 transition-all cursor-pointer"
           style={{ fontFamily: "'Orbitron', monospace" }}>
-          Build Resume ✨
+          Build Free Resume ✨
         </button>
       </div>
 
@@ -466,10 +466,10 @@ function Hero({ setPage }) {
 // ─── STATS ────────────────────────────────────────────────────────────────────
 function Stats() {
   const items = [
-    { num: "80+", label: "Portfolios Built" },
-    { num: "120+", label: "Deploy-Ready Projects" },
-    { num: "95%",  label: "Placement Success" },
-    { num: "4",    label: "Service Verticals" },
+    { num: "20+", label: "Students Served" },
+    { num: "4",   label: "Service Verticals" },
+    { num: "1–7", label: "Days Typical Delivery" },
+    { num: "Free", label: "ATS Resume Builder" },
   ];
   return (
     <div className="relative z-10 grid grid-cols-2 md:flex md:flex-row justify-center gap-4 md:gap-0 px-6 mb-20 reveal max-w-2xl mx-auto">
@@ -489,7 +489,7 @@ function Services({ setPage }) {
   const cards = [
     {
       num: "01", icon: "🌐", title: "Portfolio Website",
-      desc: "A stunning, professional portfolio that gets noticed by recruiters. Custom-built to reflect your skills, projects, and personality — hosted and ready to share.",
+      desc: "A stunning, professional portfolio custom-built to reflect your skills, projects, and personality — hosted and ready to share.",
       tags: ["Custom Design", "Fully Hosted", "Mobile Ready"],
       cta: "See Pricing →",
     },
@@ -501,14 +501,14 @@ function Services({ setPage }) {
     },
     {
       num: "03", icon: "📄", title: "Interview-Ready Docs",
-      desc: "Professional project documentation and interview reports structured to impress. Prepared in standard formats used by top tech companies.",
+      desc: "Professional project documentation and interview reports prepared in standard formats such as IEEE.",
       tags: ["IEEE Format", "HR Ready", "Technical Report"],
       cta: "See Pricing →",
     },
     {
       num: "04", icon: "✨", title: "ATS Resume Builder",
-      desc: "Generate a polished, ATS-optimized resume tailored for tech roles. Fill in your details and get a ready-to-submit PDF in minutes.",
-      tags: ["ATS Optimized", "Tech Focused", "Instant PDF"],
+      desc: "Generate a clean, ATS-friendly resume tailored for tech roles. Fill in your details and download a PDF in minutes.",
+      tags: ["ATS-Friendly", "Tech Focused", "Instant PDF"],
       action: () => setPage("resume"),
       cta: "Build Free →",
     },
@@ -516,23 +516,23 @@ function Services({ setPage }) {
 
   return (
     <section id="services" className="relative z-10 px-6 md:px-16 pb-28">
-      <div className="reveal mb-16">
-        <p className="flex items-center gap-3 text-cyan-400 font-mono text-xs tracking-widest uppercase mb-3">
-          <span className="w-8 h-px bg-cyan-400 inline-block" />What We Offer
+      <div className="reveal text-center mb-16">
+        <p className="flex items-center justify-center gap-3 text-cyan-400 font-mono text-xs tracking-widest uppercase mb-3">
+          <span className="w-8 h-px bg-cyan-400 inline-block" />What We Offer<span className="w-8 h-px bg-cyan-400 inline-block" />
         </p>
         <h2 className="text-4xl md:text-5xl font-black mb-4" style={{ fontFamily: "'Orbitron', monospace" }}>Four Services.<br/>One Mission.</h2>
-        <p className="text-slate-400 text-base max-w-lg leading-relaxed">Everything a B.Tech student needs to go from campus to company — built, documented, and deployed.</p>
+        <p className="text-slate-400 text-base max-w-lg mx-auto leading-relaxed">Everything a B.Tech student needs to go from campus to company — built, documented, and deployed.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
         {cards.map((c, i) => (
-          <div key={i} className="reveal group relative bg-[#0a1428]/70 border border-cyan-500/15 rounded-2xl p-10 backdrop-blur-xl hover:-translate-y-2 hover:border-cyan-400/30 hover:shadow-2xl hover:shadow-cyan-500/10 transition-all duration-300 flex flex-col"
+          <div key={i} className="reveal group relative bg-[#0a1428]/70 border border-cyan-500/15 rounded-2xl p-7 backdrop-blur-xl hover:-translate-y-2 hover:border-cyan-400/30 hover:shadow-2xl hover:shadow-cyan-500/10 transition-all duration-300 flex flex-col"
             style={{ transitionDelay: `${i * 80}ms` }}>
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-t-2xl" />
             <div className="w-14 h-14 rounded-xl bg-blue-500/10 border border-cyan-500/20 flex items-center justify-center text-2xl mb-6 group-hover:shadow-lg group-hover:shadow-cyan-500/20 transition-shadow">
               {c.icon}
             </div>
-            <span className="absolute top-8 right-8 font-mono text-xs text-cyan-500/30">{c.num}</span>
+            <span className="absolute top-6 right-6 font-mono text-xs text-cyan-500/30">{c.num}</span>
             <h3 className="font-bold text-base mb-3 leading-snug" style={{ fontFamily: "'Orbitron', monospace" }}>{c.title}</h3>
             <p className="text-slate-400 text-sm leading-relaxed mb-5">{c.desc}</p>
             <div className="flex flex-wrap gap-2 mb-6">
@@ -576,17 +576,17 @@ function ProjectLevels() {
           <span className="w-8 h-px bg-cyan-400" />Deploy-Ready Projects<span className="w-8 h-px bg-cyan-400" />
         </p>
         <h2 className="text-4xl md:text-5xl font-black mb-4" style={{ fontFamily: "'Orbitron', monospace" }}>Pick Your Level</h2>
-        <p className="text-slate-400 max-w-lg mx-auto">All projects are production-grade, fully functional, and ready to show in interviews or deploy live on day one.</p>
+        <p className="text-slate-400 max-w-lg mx-auto">All projects are fully functional and deploy-ready. Customize them, follow your institution's rules, and be ready to explain your own contribution.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-md lg:max-w-5xl mx-auto">
         {levels.map((l, i) => (
-          <div key={i} className={`reveal rounded-2xl p-10 bg-gradient-to-br ${l.bg} border ${l.border} backdrop-blur-xl hover:-translate-y-2 transition-all duration-300 ${l.featured ? "md:scale-105 shadow-xl shadow-amber-500/10" : ""}`}
+          <div key={i} className={`reveal flex flex-col rounded-2xl p-7 bg-gradient-to-br ${l.bg} border ${l.border} backdrop-blur-xl hover:-translate-y-2 transition-all duration-300 ${l.featured ? "lg:scale-105 shadow-xl shadow-amber-500/10" : ""}`}
             style={{ transitionDelay: `${i * 100}ms` }}>
             <span className={`inline-block px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest border mb-5 ${l.badgeCls}`}>{l.badge}</span>
             <h3 className="font-bold text-base mb-2" style={{ fontFamily: "'Orbitron', monospace" }}>{l.title}</h3>
             <p className="text-slate-400 text-sm leading-relaxed mb-5">{l.desc}</p>
-            <ul className="space-y-2">
+            <ul className="space-y-2 flex-1">
               {l.items.map((item, j) => (
                 <li key={j} className="text-slate-400 text-sm flex items-start gap-2">
                   <span className="text-slate-600 mt-0.5">→</span>{item}
@@ -609,8 +609,8 @@ function HowItWorks() {
   const steps = [
     { n: "01", title: "Connect With Us", desc: "Reach out via WhatsApp or email. Tell us what you need — portfolio, project, docs, or resume." },
     { n: "02", title: "Share Your Details", desc: "We collect your skills, projects, resume, and requirements to personalise the deliverable." },
-    { n: "03", title: "We Build It", desc: "Our team gets to work. Portfolios in 3–5 days. Projects and docs within 48–72 hours." },
-    { n: "04", title: "You Launch 🚀", desc: "Receive your finished product, fully reviewed and ready to deploy, share, or submit." },
+    { n: "03", title: "We Build It", desc: "Our team gets to work. Portfolios take 3–5 days, projects and docs 1–3 — confirmed before we start." },
+    { n: "04", title: "You Launch 🚀", desc: "Receive your finished product, reviewed and ready to deploy, share, or present." },
   ];
 
   return (
@@ -623,10 +623,10 @@ function HowItWorks() {
         <p className="text-slate-400 max-w-md mx-auto">From inquiry to delivery — streamlined, fast, and student-friendly.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-5xl mx-auto relative">
-        <div className="hidden md:block absolute top-10 left-[12%] w-[76%] h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 max-w-5xl mx-auto relative">
+        <div className="hidden lg:block absolute top-10 left-[12%] w-[76%] h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
         {steps.map((s, i) => (
-          <div key={i} className="reveal text-center" style={{ transitionDelay: `${i * 100}ms` }}>
+          <div key={i} className="reveal text-center max-w-xs mx-auto" style={{ transitionDelay: `${i * 100}ms` }}>
             <div className="w-20 h-20 rounded-full border border-cyan-500/30 bg-[#0a1428] flex items-center justify-center mx-auto mb-5 relative shadow-lg shadow-cyan-500/10">
               <span className="font-black text-xl bg-gradient-to-br from-blue-400 to-cyan-400 bg-clip-text text-transparent" style={{ fontFamily: "'Orbitron', monospace" }}>{s.n}</span>
             </div>
@@ -639,119 +639,18 @@ function HowItWorks() {
   );
 }
 
-// ─── CTA ──────────────────────────────────────────────────────────────────────
-// ─── TESTIMONIALS (commented out — uncomment when real reviews are ready) ──────
-/*
-function Testimonials() {
-  const reviews = [
-    {
-      name: "Rahul Sharma",
-      college: "JNTU Hyderabad, CSE Final Year",
-      avatar: "RS",
-      color: "from-blue-500 to-cyan-400",
-      rating: 5,
-      pack: "Resume Booster Pack",
-      text: "I had zero projects on my resume before this. After getting the Resume Booster Pack, I had 3 solid projects with full documentation. Got my first interview call within a week. Totally worth every rupee!",
-    },
-    {
-      name: "Priya Reddy",
-      college: "VIT Vellore, IT 3rd Year",
-      avatar: "PR",
-      color: "from-purple-500 to-pink-400",
-      rating: 5,
-      pack: "Job Ready Pack",
-      text: "The portfolio website they built for me is insane — my classmates kept asking who made it. The ATS resume is clean and professional. Already got shortlisted for 2 internships this month!",
-    },
-    {
-      name: "Karthik Naidu",
-      college: "Andhra University, ECE Final Year",
-      avatar: "KN",
-      color: "from-green-500 to-emerald-400",
-      rating: 5,
-      pack: "Starter Pack",
-      text: "As an ECE student switching to software, I had no idea where to start. They gave me a working project with GitHub setup and even helped me with how to explain it in interviews. Super responsive on WhatsApp!",
-    },
-    {
-      name: "Divya Lakshmi",
-      college: "SRM Chennai, CSE 4th Year",
-      avatar: "DL",
-      color: "from-amber-500 to-orange-400",
-      rating: 5,
-      pack: "Placement Pack",
-      text: "Got the full Placement Pack — portfolio, high-level project, IEEE docs, and ATS resume — all under ₹999 during the launch offer. The quality shocked me honestly. Landed a ₹4.5 LPA offer at campus placements!",
-    },
-  ];
-
-  return (
-    <section className="relative z-10 px-6 md:px-16 pb-28">
-      <div className="reveal text-center mb-14">
-        <p className="flex items-center justify-center gap-3 text-cyan-400 font-mono text-xs tracking-widest uppercase mb-3">
-          <span className="w-8 h-px bg-cyan-400" />Student Reviews<span className="w-8 h-px bg-cyan-400" />
-        </p>
-        <h2 className="text-4xl md:text-5xl font-black mb-4" style={{ fontFamily: "'Orbitron', monospace" }}>
-          What Students Say
-        </h2>
-        <p className="text-slate-400 max-w-lg mx-auto text-base">Real results from real B.Tech students across India.</p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-        {reviews.map((r, i) => (
-          <div key={i} className="reveal group bg-[#0a1428]/70 border border-cyan-500/15 rounded-2xl p-8 backdrop-blur-xl hover:-translate-y-1 hover:border-cyan-500/30 transition-all duration-300"
-            style={{ transitionDelay: `${i * 80}ms` }}>
-            <div className="flex gap-1 mb-4">
-              {Array(r.rating).fill(0).map((_, j) => (
-                <span key={j} className="text-amber-400 text-sm">★</span>
-              ))}
-            </div>
-            <p className="text-slate-300 text-sm leading-relaxed mb-6 italic">"{r.text}"</p>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${r.color} flex items-center justify-center text-white text-xs font-black flex-shrink-0`}>
-                  {r.avatar}
-                </div>
-                <div>
-                  <p className="text-white font-bold text-sm">{r.name}</p>
-                  <p className="text-slate-500 text-xs font-mono">{r.college}</p>
-                </div>
-              </div>
-              <span className="text-xs font-mono bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full hidden sm:block">
-                {r.pack}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="reveal mt-12 flex flex-wrap justify-center gap-8 text-center">
-        {[
-          { num: "500+", label: "Students Served" },
-          { num: "4.9★", label: "Average Rating" },
-          { num: "98%", label: "Would Recommend" },
-          { num: "72hrs", label: "Avg Delivery Time" },
-        ].map((s, i) => (
-          <div key={i}>
-            <p className="text-2xl font-black bg-gradient-to-br from-blue-400 to-cyan-400 bg-clip-text text-transparent"
-              style={{ fontFamily: "'Orbitron', monospace" }}>{s.num}</p>
-            <p className="text-slate-500 text-xs font-mono tracking-wide mt-1">{s.label}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-*/
 function FAQ() {
   const [open, setOpen] = useState(null);
 
   const faqs = [
     { q: "How do I share my details after payment?", a: "After you confirm your order, we'll contact you on WhatsApp within 2–4 hours. You can share your requirements, resume, LinkedIn, GitHub — anything we need — directly on WhatsApp." },
-    { q: "What if I'm not satisfied with the work?", a: "We offer a free revision on every order. If you're still not satisfied after the revision, we'll redo it completely. Your confidence is our priority." },
-    { q: "How long does delivery take?", a: "Easy projects & docs: 1–2 days. Medium projects: 2–3 days. Portfolio websites: 3–5 days. Placement Pack: 5–7 days. We always deliver on time." },
+    { q: "What if I need a change after delivery?", a: "Every order includes a free revision. We agree the requested scope and timeline over WhatsApp so expectations are clear." },
+    { q: "How long does delivery take?", a: "Current estimates: easy projects and docs 1–2 days, medium projects 2–3 days, portfolio websites 3–5 days, Placement Pack 5–7 days. We confirm the estimate with you before work begins." },
     { q: "Is the ATS Resume Builder really free?", a: "Yes, 100% free — no payment, no signup needed. Just fill your details, preview, and print as PDF. Always free." },
-    { q: "Can I use these projects in interviews?", a: "Absolutely! All projects are built to be interview-ready. The Resume Booster Pack even includes Mini Interview Q&A for each project so you can explain every line of code." },
+    { q: "Can I use these projects on my resume and in interviews?", a: "Yes — as a base you customize and understand. Each project comes with walkthrough support, and the Resume Booster Pack includes interview Q&A so you can explain the code in your own words. Follow your college or employer's rules and describe your contribution accurately. We don't promise grades, interviews, or jobs." },
     { q: "Do you provide GitHub setup?", a: "Yes! We help you push the code to GitHub, write a proper README, and guide you on how to explain the project in interviews." },
     { q: "What payment methods do you accept?", a: "We accept all UPI payments — GPay, PhonePe, Paytm, BHIM, or any UPI app. Payment is fast, instant, and secure." },
-    { q: "Can I get a custom combo not listed here?", a: "Yes! WhatsApp us and tell us what you need. We'll build a custom package that fits your budget and requirements." },
+    { q: "Can I get a custom combo not listed here?", a: "Yes. Message us with your goal and budget. We will confirm what we can provide and the price before you decide to order." },
   ];
 
   return (
@@ -762,13 +661,13 @@ function FAQ() {
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-green-400 to-transparent" />
           <div className="text-4xl mb-3">🛡️</div>
           <h3 className="text-xl font-black text-white mb-2" style={{ fontFamily: "'Orbitron', monospace" }}>
-            100% Satisfaction Guarantee
+            Clear Scope. Free Revision.
           </h3>
           <p className="text-slate-400 max-w-lg mx-auto text-sm leading-relaxed">
-            Not happy with the result? We'll revise it for free. Still not satisfied? We'll redo it completely — no questions asked. Your trust means everything to us.
+            Each package lists its price, included deliverables, and estimated timing. If your requirements need a custom scope, message us before paying. Every order includes a free revision.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mt-6">
-            {["Free Revision", "On-Time Delivery", "WhatsApp Support", "No Hidden Charges"].map((g) => (
+            {["Free Revision", "Agreed Deliverables", "WhatsApp Support", "Price Confirmed First"].map((g) => (
               <span key={g} className="flex items-center gap-2 text-xs font-mono text-green-400 bg-green-500/10 border border-green-500/20 px-4 py-2 rounded-full">
                 <span>✓</span>{g}
               </span>
@@ -821,7 +720,7 @@ function CTA({ setPage }) {
           <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">here and now.</span>
         </h2>
         <p className="text-slate-400 text-sm md:text-base mb-8 max-w-lg mx-auto leading-relaxed">
-          Join hundreds of B.Tech students who've used Aahnaa Technologies to break into the tech industry with confidence.
+          Tell us where you are in your journey and we'll help you pick the right next step — practical support, with no empty placement promises.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
           <a href={`mailto:${MAIL}`}
@@ -848,10 +747,10 @@ function CTA({ setPage }) {
 // ─── PRICING ──────────────────────────────────────────────────────────────────
 const BUNDLES = [
   {
-    icon: "⚡", name: "Resume Booster Pack", badge: "🔥 Highest Demand",
+    icon: "⚡", name: "Resume Booster Pack", badge: "🔥 Best Value",
     highlight: true,
-    original: "₹2,499", price: "₹1,299", amount: 1299,
-    desc: "3 resume-ready projects that fill your resume, kill interview fear, and build real confidence.",
+    orderKey: "booster", price: "₹1,299", amount: 1299,
+    desc: "3 resume-ready projects that fill your resume and build real interview confidence.",
     includes: [
       "3 Projects: Easy + Medium + Advanced",
       "Complete PDF Documentation",
@@ -860,49 +759,49 @@ const BUNDLES = [
       "Mini Interview Q&A for each project",
     ],
     color: "from-rose-500/15 to-orange-900/10", border: "border-rose-400/40", badgeCls: "bg-rose-500/15 text-rose-300 border-rose-400/30",
-    tag: "⚡ Best Seller",
+    tag: "⚡ 3-Project Bundle",
   },
   {
     icon: "🚀", name: "Starter Pack", badge: "Best for Freshers",
     highlight: false,
-    original: "₹999", price: "₹499", amount: 499,
+    orderKey: "starter", price: "₹499", amount: 499,
     desc: "Everything a fresher needs to start their job hunt.",
-    includes: ["Easy Deploy-Ready Project", "Basic Documentation", "GitHub-ready code", "README file", "Delivered in 2 days"],
+    includes: ["Easy Deploy-Ready Project", "Basic Documentation", "GitHub-ready code", "README file", "Estimated 2-day delivery"],
     color: "from-green-500/10 to-green-900/5", border: "border-green-500/20", badgeCls: "bg-green-500/15 text-green-400 border-green-500/30",
   },
   {
-    icon: "💼", name: "Job Ready Pack", badge: "⭐ Most Popular",
+    icon: "💼", name: "Job Ready Pack", badge: "Best for Placements",
     highlight: false,
-    original: "₹1,999", price: "₹999", amount: 999,
-    desc: "The complete package most students choose for placements.",
-    includes: ["Medium Full-Stack Project", "Pro IEEE Documentation", "ATS Resume (Free)", "Vercel Deployment", "Delivered in 3 days"],
+    orderKey: "jobready", price: "₹999", amount: 999,
+    desc: "A complete package for placement season.",
+    includes: ["Medium Full-Stack Project", "Pro IEEE Documentation", "ATS Resume (Free)", "Vercel Deployment", "Estimated 3-day delivery"],
     color: "from-blue-500/15 to-cyan-900/10", border: "border-cyan-400/40", badgeCls: "bg-cyan-500/15 text-cyan-400 border-cyan-400/30",
   },
   {
     icon: "👑", name: "Placement Pack", badge: "Maximum Value",
     highlight: false,
-    original: "₹3,499", price: "₹1,799", amount: 1799,
-    desc: "The ultimate bundle for students targeting top companies.",
-    includes: ["Pro Portfolio Website", "High-Level Project (AI/ML/DevOps)", "Premium IEEE Docs + PPT", "ATS Resume (Free)", "Delivered in 5–7 days"],
+    orderKey: "placement", price: "₹1,799", amount: 1799,
+    desc: "The complete bundle for students aiming at top companies.",
+    includes: ["Pro Portfolio Website", "High-Level Project (AI/ML/DevOps)", "Premium IEEE Docs + PPT", "ATS Resume (Free)", "Estimated 5–7 day delivery"],
     color: "from-amber-500/10 to-amber-900/5", border: "border-amber-400/25", badgeCls: "bg-amber-500/15 text-amber-400 border-amber-400/30",
   },
   {
     icon: "🌐", name: "Portfolio Pack", badge: "Stand Out Online",
     highlight: false,
-    original: "₹1,799", price: "₹849", amount: 849,
+    orderKey: "portfolio", price: "₹849", amount: 849,
     desc: "A stunning portfolio + ATS resume to impress recruiters.",
-    includes: ["Pro Portfolio Website", "Custom Design + Animations", "ATS Resume (Free)", "Mobile Responsive", "Delivered in 4 days"],
+    includes: ["Pro Portfolio Website", "Custom Design + Animations", "ATS Resume (Free)", "Mobile Responsive", "Estimated 4-day delivery"],
     color: "from-purple-500/10 to-purple-900/5", border: "border-purple-400/20", badgeCls: "bg-purple-500/15 text-purple-400 border-purple-400/30",
   },
 ];
 
 const ADDONS = [
-  { icon: "🌐", name: "Portfolio Website", tiers: [{ t: "Basic", p: "₹349", a: 349 }, { t: "Pro", p: "₹699", a: 699 }, { t: "Premium", p: "₹1,499", a: 1499 }] },
-  { icon: "🚀", name: "Deploy-Ready Project", tiers: [{ t: "Easy", p: "₹349", a: 349 }, { t: "Medium", p: "₹549", a: 549 }, { t: "High", p: "₹849", a: 849 }] },
-  { icon: "📄", name: "Interview Docs", tiers: [{ t: "Basic", p: "₹199", a: 199 }, { t: "Pro", p: "₹349", a: 349 }, { t: "Premium", p: "₹599", a: 599 }] },
+  { icon: "🌐", name: "Portfolio Website", orderKey: "port_ind", tiers: [{ t: "Basic", p: "₹349", a: 349 }, { t: "Pro", p: "₹699", a: 699 }, { t: "Premium", p: "₹1,499", a: 1499 }] },
+  { icon: "🚀", name: "Deploy-Ready Project", orderKey: "proj_ind", tiers: [{ t: "Easy", p: "₹349", a: 349 }, { t: "Medium", p: "₹549", a: 549 }, { t: "High", p: "₹849", a: 849 }] },
+  { icon: "📄", name: "Interview Docs", orderKey: "docs_ind", tiers: [{ t: "Basic", p: "₹199", a: 199 }, { t: "Pro", p: "₹349", a: 349 }, { t: "Premium", p: "₹599", a: 599 }] },
 ];
 
-function Pricing({ setPage }) {
+function Pricing({ setPage, onOrder }) {
   const [tab, setTab] = useState("bundles");
 
   return (
@@ -917,36 +816,34 @@ function Pricing({ setPage }) {
           <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Prices</span>
         </h2>
         <p className="text-slate-400 max-w-lg mx-auto text-base leading-relaxed">
-          Combo packs give you the best value. Individual services available as add-ons.
+          See the listed price and included items for each package. Message us if you want to clarify your scope before ordering.
         </p>
       </div>
 
-      {/* 🎉 Launch Offer Banner */}
+      {/* Clear pricing banner */}
       <div className="reveal max-w-3xl mx-auto mb-10">
-        <div className="relative rounded-2xl border border-amber-400/30 bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/10 backdrop-blur-xl px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 overflow-hidden">
+          <div className="relative rounded-2xl border border-cyan-400/20 bg-gradient-to-r from-blue-500/10 via-cyan-500/10 to-blue-500/10 backdrop-blur-xl px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-400 to-transparent animate-pulse" />
           <div className="flex items-center gap-4">
-            <span className="text-3xl">🎉</span>
+            <span className="text-3xl">🧾</span>
             <div>
-              <p className="text-amber-300 font-bold text-sm tracking-wide" style={{ fontFamily: "'Orbitron', monospace" }}>TRUSTED BY 20+ HAPPY CLIENTS ⭐</p>
-              <p className="text-slate-400 text-xs mt-0.5 font-mono">Premium quality, proven results — still the best value for B.Tech students.</p>
+              <p className="text-cyan-300 font-bold text-sm tracking-wide" style={{ fontFamily: "'Orbitron', monospace" }}>CLEAR PRICING. CLEAR DELIVERABLES.</p>
+              <p className="text-slate-400 text-xs mt-0.5 font-mono">Review the package details, then ask us if your needs differ.</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 bg-amber-500/20 border border-amber-400/30 rounded-xl px-5 py-2 whitespace-nowrap">
-            <span className="text-amber-300 font-black text-lg" style={{ fontFamily: "'Orbitron', monospace" }}>UP TO 75% OFF</span>
-          </div>
+          <span className="text-cyan-300 text-xs font-mono">Career support, not job guarantees</span>
         </div>
       </div>
 
       {/* Tab switcher */}
       <div className="reveal flex justify-center mb-12">
-        <div className="flex bg-[#0a1428] border border-cyan-500/20 rounded-2xl p-1.5 gap-1">
-          {[["bundles", "🔥 Combo Packs"], ["addons", "⚙️ Individual Services"]].map(([key, label]) => (
+        <div className="flex w-full max-w-md sm:w-auto bg-[#0a1428] border border-cyan-500/20 rounded-2xl p-1.5 gap-1">
+          {[["bundles", "🔥 Combo Packs", "🔥 Packs"], ["addons", "⚙️ Individual Services", "⚙️ Individual"]].map(([key, label, short]) => (
             <button key={key} onClick={() => setTab(key)}
-              className={`px-6 py-2.5 rounded-xl text-sm font-bold tracking-wide transition-all cursor-pointer
+              className={`flex-1 sm:flex-none px-3 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold tracking-wide whitespace-nowrap transition-all cursor-pointer
                 ${tab === key ? "bg-gradient-to-r from-blue-500 to-cyan-400 text-white shadow-lg shadow-cyan-500/20" : "text-slate-400 hover:text-white"}`}
               style={{ fontFamily: "'Orbitron', monospace" }}>
-              {label}
+              <span className="sm:hidden">{short}</span><span className="hidden sm:inline">{label}</span>
             </button>
           ))}
         </div>
@@ -962,18 +859,18 @@ function Pricing({ setPage }) {
             return (
               <div className="reveal mb-8 relative rounded-3xl p-px overflow-hidden"
                 style={{ background: "linear-gradient(135deg, #ff4d6d, #ff8c42, #ff4d6d)", backgroundSize: "300% 300%", animation: "gradientShift 3s ease infinite" }}>
-                <div className="relative rounded-3xl bg-[#0d0814] overflow-hidden p-8 md:p-10">
+                <div className="relative rounded-3xl bg-[#0d0814] overflow-hidden p-6 sm:p-8 lg:p-10">
                   {/* Glow bg */}
                   <div className="absolute top-0 right-0 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl" />
                   <div className="absolute bottom-0 left-0 w-60 h-60 bg-orange-500/8 rounded-full blur-3xl" />
 
-                  <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                  <div className="relative flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-8">
                     {/* Left */}
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-3">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
                         <span className="text-3xl">{b.icon}</span>
-                        <span className="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-bold tracking-widest">{b.tag}</span>
-                        <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-mono">⭐ 20+ Happy Clients</span>
+                        <span className="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-bold tracking-widest whitespace-nowrap">{b.tag}</span>
+                        <span className="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-mono whitespace-nowrap">⭐ 20+ Students Served</span>
                       </div>
                       <h3 className="text-2xl md:text-3xl font-black text-white mb-2" style={{ fontFamily: "'Orbitron', monospace" }}>{b.name}</h3>
                       <p className="text-slate-300 text-sm leading-relaxed mb-5 max-w-lg">{b.desc}</p>
@@ -997,20 +894,19 @@ function Pricing({ setPage }) {
                     </div>
 
                     {/* Right — Price + CTA */}
-                    <div className="flex flex-col items-center gap-4 min-w-[180px]">
+                    <div className="flex flex-col items-center gap-4 w-full lg:w-auto lg:min-w-[220px]">
                       <div className="text-center">
-                        <p className="text-slate-500 text-xs font-mono mb-1">Launch Offer</p>
+                        <p className="text-slate-500 text-xs font-mono mb-1">Package price</p>
                         <div className="flex items-end gap-2 justify-center">
                           <span className="text-5xl font-black text-white" style={{ fontFamily: "'Orbitron', monospace" }}>{b.price}</span>
                         </div>
-                        <span className="text-slate-500 text-sm line-through font-mono">{b.original}</span>
                       </div>
-                      <button onClick={() => setPage("order")}
+                      <button onClick={() => onOrder({ service: b.orderKey })}
                         className="w-full px-8 py-4 rounded-2xl text-white font-black tracking-widest uppercase text-sm shadow-2xl shadow-rose-500/30 hover:shadow-rose-500/60 hover:-translate-y-1 transition-all cursor-pointer"
                         style={{ fontFamily: "'Orbitron', monospace", background: "linear-gradient(135deg, #ff4d6d, #ff8c42)" }}>
                         Get This Pack →
                       </button>
-                      <p className="text-slate-600 text-xs font-mono text-center">Limited time only!</p>
+                      <p className="text-slate-500 text-xs font-mono text-center">Ask us to confirm scope and delivery timing.</p>
                     </div>
                   </div>
                 </div>
@@ -1021,7 +917,7 @@ function Pricing({ setPage }) {
           {/* Remaining bundles grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             {BUNDLES.slice(1).map((b, i) => (
-              <div key={i} className={`reveal relative rounded-2xl p-8 bg-gradient-to-br ${b.color} border ${b.border} backdrop-blur-xl flex flex-col transition-all duration-300 hover:-translate-y-2`}
+              <div key={i} className={`reveal relative rounded-2xl p-6 sm:p-7 bg-gradient-to-br ${b.color} border ${b.border} backdrop-blur-xl flex flex-col transition-all duration-300 hover:-translate-y-2`}
                 style={{ transitionDelay: `${i * 80}ms` }}>
                 <div className={`absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-bold tracking-widest border whitespace-nowrap ${b.badgeCls}`}>
                   {b.badge}
@@ -1031,7 +927,6 @@ function Pricing({ setPage }) {
                 <p className="text-slate-400 text-xs leading-relaxed mb-5">{b.desc}</p>
                 <div className="flex items-end gap-2 mb-5">
                   <span className="text-4xl font-black text-white" style={{ fontFamily: "'Orbitron', monospace" }}>{b.price}</span>
-                  <span className="text-slate-500 text-base line-through font-mono mb-1">{b.original}</span>
                 </div>
                 <div className="h-px bg-white/5 mb-5" />
                 <ul className="space-y-2.5 mb-6 flex-1">
@@ -1042,7 +937,7 @@ function Pricing({ setPage }) {
                     </li>
                   ))}
                 </ul>
-                <button onClick={() => setPage("order")}
+                <button onClick={() => onOrder({ service: b.orderKey })}
                   className={`w-full py-3 rounded-xl text-xs font-bold tracking-widest uppercase transition-all hover:-translate-y-0.5 cursor-pointer border ${b.border} ${b.badgeCls} hover:opacity-80`}
                   style={{ fontFamily: "'Orbitron', monospace" }}>
                   Get This Pack →
@@ -1068,10 +963,10 @@ function Pricing({ setPage }) {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {svc.tiers.map((tier, ti) => (
-                  <div key={ti} className="bg-[#0a1428]/70 border border-cyan-500/15 rounded-2xl p-6 flex flex-col hover:-translate-y-1 transition-all">
+                  <div key={ti} className="bg-[#0a1428]/70 border border-cyan-500/15 rounded-2xl p-5 lg:p-6 flex flex-col hover:-translate-y-1 transition-all">
                     <span className="text-xs font-mono text-slate-500 tracking-widest uppercase mb-2">{tier.t}</span>
-                    <span className="text-3xl font-black text-white mb-4" style={{ fontFamily: "'Orbitron', monospace" }}>{tier.p}</span>
-                    <button onClick={() => setPage("order")}
+                    <span className="text-2xl lg:text-3xl font-black text-white mb-4" style={{ fontFamily: "'Orbitron', monospace" }}>{tier.p}</span>
+                    <button onClick={() => onOrder({ service: svc.orderKey, tier: tier.t })}
                       className="mt-auto w-full py-2.5 rounded-xl border border-cyan-500/25 text-cyan-400 text-xs font-mono tracking-widest uppercase hover:bg-cyan-500/10 hover:border-cyan-400 transition-all cursor-pointer">
                       Order →
                     </button>
@@ -1127,7 +1022,7 @@ function Footer({ setPage }) {
 }
 
 // ─── HOME PAGE ────────────────────────────────────────────────────────────────
-function HomePage({ setPage }) {
+function HomePage({ setPage, onOrder }) {
   useReveal();
   return (
     <>
@@ -1136,7 +1031,7 @@ function HomePage({ setPage }) {
       <Services setPage={setPage} />
       <ProjectLevels />
       <HowItWorks />
-      <Pricing setPage={setPage} />
+      <Pricing setPage={setPage} onOrder={onOrder} />
       {/* <Testimonials /> */}
       <FAQ />
       <CTA setPage={setPage} />
@@ -1350,11 +1245,19 @@ function ResumeBuilder() {
 
   // Auto-save on every change (gracefully skips if storage unavailable)
   useEffect(() => {
+    let savedTimer;
+    let resetTimer;
     try {
       localStorage.setItem("aahnaa_resume", JSON.stringify(data));
-      setAutoSaved(true);
-      setTimeout(() => setAutoSaved(false), 1500);
-    } catch {}
+      savedTimer = setTimeout(() => setAutoSaved(true), 0);
+      resetTimer = setTimeout(() => setAutoSaved(false), 1500);
+    } catch (error) {
+      console.warn("Resume auto-save is unavailable in this browser.", error);
+    }
+    return () => {
+      clearTimeout(savedTimer);
+      clearTimeout(resetTimer);
+    };
   }, [data]);
 
   const steps = ["Personal Info", "Objective", "Education", "Skills", "Projects", "Experience", "Certifications & Achievements"];
@@ -1382,7 +1285,7 @@ function ResumeBuilder() {
   };
 
   // ── RESUME PREVIEW ─────────────────────────────────────────────────────────
-  const ResumePreview = () => (
+  const renderResumePreview = () => (
     <div ref={printRef} className="bg-white text-gray-900 p-10 max-w-3xl mx-auto shadow-2xl rounded-lg" style={{ fontFamily: "Georgia, serif", fontSize: "13px", lineHeight: "1.5" }}>
       {/* Header */}
       <div className="text-center border-b-2 border-gray-800 pb-4 mb-4">
@@ -1496,7 +1399,7 @@ function ResumeBuilder() {
       const content = printRef.current?.innerHTML;
       const w = window.open("", "_blank");
       if (w) {
-        w.document.write(`<html><head><title>${data.name || "Resume"} - Resume</title><link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"><style>body{margin:0;padding:20px;background:white;}@media print{body{padding:0;}}</style></head><body>${content}<script>window.print();<\/script></body></html>`);
+        w.document.write(`<html><head><title>${data.name || "Resume"} - Resume</title><link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"><style>body{margin:0;padding:20px;background:white;}@media print{body{padding:0;}}</style></head><body>${content}<script>window.print();</script></body></html>`);
         w.document.close();
       }
     } catch { alert("Please use your browser's print function (Ctrl+P) to save as PDF."); }
@@ -1576,7 +1479,7 @@ function ResumeBuilder() {
             </div>
           </div>
           <div className="bg-gray-100 rounded-2xl p-4">
-            <ResumePreview />
+            {renderResumePreview()}
           </div>
         </div>
       )}
@@ -1598,22 +1501,27 @@ const SERVICES_CONFIG = {
 
 const UPI_ID = "7093525891@ptsbi";
 
-function OrderPage({ setPage }) {
+function OrderPage({ setPage, initialSelection }) {
   const [step, setStep] = useState(1); // 1=Select, 2=Details, 3=Payment, 4=Done
-  const [service, setService] = useState("");
-  const [tier, setTier] = useState("");
+  const [service, setService] = useState(initialSelection?.service ?? "");
+  const [tier, setTier] = useState(initialSelection?.tier ?? (initialSelection?.service ? Object.keys(SERVICES_CONFIG[initialSelection.service]?.tiers ?? {})[0] ?? "" : ""));
   const [form, setForm] = useState({ name: "", email: "", phone: "", requirement: "" });
   const [screenshot, setScreenshot] = useState(null);
   const [screenshotPreview, setScreenshotPreview] = useState(null);
   const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [whatsappOrderUrl, setWhatsappOrderUrl] = useState(WA_LINK);
 
   const amount = service && tier ? SERVICES_CONFIG[service]?.tiers[tier] : null;
 
-  const copyUPI = () => {
-    try { navigator.clipboard.writeText(UPI_ID); } catch { }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyUPI = async () => {
+    try {
+      await navigator.clipboard.writeText(UPI_ID);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   const handleScreenshot = (e) => {
@@ -1654,11 +1562,11 @@ function OrderPage({ setPage }) {
       `📸 *Payment Screenshot:* Sending separately in this chat.\n\n` +
       `✅ Please verify and confirm my order.`
     );
-    setTimeout(() => {
-      try { window.open(`https://wa.me/917093525891?text=${msg}`, "_blank"); } catch { }
-      setSending(false);
-      setStep(4);
-    }, 1000);
+    const orderUrl = `https://wa.me/${PHONE}?text=${msg}`;
+    setWhatsappOrderUrl(orderUrl);
+    window.open(orderUrl, "_blank", "noopener,noreferrer");
+    setSending(false);
+    setStep(4);
   };
 
   const canProceedStep1 = service && tier;
@@ -1666,7 +1574,7 @@ function OrderPage({ setPage }) {
   const canConfirm = screenshot;
 
   // Progress bar
-  const Progress = () => {
+  const renderProgress = () => {
     const getStepCls = (i) => step > i + 1
       ? "bg-green-500 text-white"
       : step === i + 1
@@ -1701,7 +1609,7 @@ function OrderPage({ setPage }) {
 
       {/* Progress */}
       <div className="max-w-xl mx-auto mb-8">
-        <Progress />
+        {renderProgress()}
       </div>
 
       {/* ── STEP 1: Two column on desktop ── */}
@@ -1716,10 +1624,10 @@ function OrderPage({ setPage }) {
             <p className="text-xs font-mono text-amber-400/80 tracking-widest uppercase mb-2">🔥 Combo Packs</p>
             <div className="space-y-2 mb-4">
               {[
-                { key: "booster",   label: "⚡ Resume Booster Pack", price: "₹1,299", badge: "🔥 Best Seller" },
+                { key: "booster",   label: "⚡ Resume Booster Pack", price: "₹1,299", badge: "🔥 Best Value" },
                 { key: "starter",   label: "🚀 Starter Pack",         price: "₹499", badge: "Freshers" },
-                { key: "jobready",  label: "💼 Job Ready Pack",        price: "₹999", badge: "⭐ Popular" },
-                { key: "placement", label: "👑 Placement Pack",        price: "₹1,799", badge: "Max Value" },
+                { key: "jobready",  label: "💼 Job Ready Pack", price: "₹999", badge: "For Placements" },
+                { key: "placement", label: "👑 Placement Pack", price: "₹1,799", badge: "Max Value" },
                 { key: "portfolio", label: "🌐 Portfolio Pack",        price: "₹849", badge: "Stand Out" },
               ].map((s) => (
                 <button key={s.key} onClick={() => { setService(s.key); setTier(Object.keys(SERVICES_CONFIG[s.key].tiers)[0]); }}
@@ -1845,6 +1753,9 @@ function OrderPage({ setPage }) {
               placeholder="Describe what you need — tech stack, project idea, domain, specific requirements..."
               className="w-full bg-[#050b18] border border-cyan-500/20 rounded-xl px-4 py-3 text-slate-200 text-sm placeholder-slate-600 focus:outline-none focus:border-cyan-400/50 transition-all resize-none" />
           </div>
+          <p className="text-xs text-slate-500 leading-relaxed mb-4">
+            When you continue, your contact details and requirements are sent to Aahnaa’s order system and included in the WhatsApp order draft. Please don’t include passwords or sensitive personal information.
+          </p>
           <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 flex items-center justify-between mb-5">
             <p className="text-slate-300 text-sm truncate pr-2">{SERVICES_CONFIG[service]?.label}</p>
             <span className="text-xl font-black text-cyan-400 flex-shrink-0" style={{ fontFamily: "'Orbitron', monospace" }}>₹{amount}</span>
@@ -1894,7 +1805,7 @@ function OrderPage({ setPage }) {
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-green-400" />
                       </span>
-                      <span className="text-green-400 text-xs font-mono">Secure Payment</span>
+                      <span className="text-green-400 text-xs font-mono">Pay using your UPI app</span>
                     </div>
                   </div>
 
@@ -1982,14 +1893,14 @@ function OrderPage({ setPage }) {
                   {screenshotPreview ? (
                     <div className="flex flex-col items-center gap-2">
                       <img src={screenshotPreview} alt="Screenshot" className="h-28 rounded-xl object-contain shadow-lg" />
-                      <span className="text-green-400 text-xs font-mono mt-1">✓ Screenshot uploaded!</span>
+                      <span className="text-green-400 text-xs font-mono mt-1">✓ Screenshot selected on this device</span>
                       <span className="text-slate-500 text-xs font-mono">Click to change</span>
                     </div>
                   ) : (
                     <div className="flex flex-col items-center gap-2">
                       <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-2xl mb-1">📸</div>
-                      <span className="text-slate-300 text-sm font-medium">Upload payment screenshot</span>
-                      <span className="text-slate-500 text-xs font-mono">JPG, PNG supported</span>
+                      <span className="text-slate-300 text-sm font-medium">Select payment screenshot for WhatsApp</span>
+                      <span className="text-slate-500 text-xs font-mono">You’ll attach it in WhatsApp · JPG or PNG</span>
                     </div>
                   )}
                   <input type="file" accept="image/*" className="hidden" onChange={handleScreenshot} />
@@ -2004,7 +1915,7 @@ function OrderPage({ setPage }) {
                 <button onClick={handleConfirm} disabled={!canConfirm || sending}
                   className="flex-1 py-3 rounded-xl bg-gradient-to-r from-green-500 to-emerald-400 text-white font-bold tracking-widest uppercase text-sm shadow-lg shadow-green-500/20 hover:-translate-y-0.5 transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                   style={{ fontFamily: "'Orbitron', monospace" }}>
-                  {sending ? "Sending..." : "✓ Confirm Order via WhatsApp"}
+                  {sending ? "Preparing..." : "Continue to WhatsApp →"}
                 </button>
               </div>
             </div>
@@ -2015,16 +1926,16 @@ function OrderPage({ setPage }) {
             <div className="max-w-md mx-auto">
               <div className="bg-[#0a1428]/80 border border-cyan-500/15 rounded-2xl p-6 backdrop-blur-xl text-center space-y-5">
                 <div className="text-6xl animate-bounce">🚀</div>
-                <h3 className="text-2xl font-black text-white" style={{ fontFamily: "'Orbitron', monospace" }}>Order Confirmed!</h3>
-                <p className="text-slate-400 text-sm">Your order is placed! Here's exactly what happens next 👇</p>
+                <h3 className="text-2xl font-black text-white" style={{ fontFamily: "'Orbitron', monospace" }}>Finish Your WhatsApp Request</h3>
+                <p className="text-slate-400 text-sm">Your order details are ready. Send the WhatsApp message and attach your payment screenshot. We’ll confirm your order after reviewing it.</p>
 
                 <div className="bg-[#050b18] border border-cyan-500/15 rounded-2xl p-5 text-left space-y-4">
                   <p className="text-xs font-mono text-cyan-400/80 tracking-widest uppercase">What Happens Next</p>
                   {[
-                    { time: "Within 30 min", icon: "💬", text: "We verify your payment & confirm on WhatsApp" },
-                    { time: "Within 2 hrs",  icon: "📋", text: "We ask for your requirements & details" },
-                    { time: "On time",       icon: "⚡", text: "We build & deliver to your WhatsApp/Email" },
-                    { time: "After delivery",icon: "✅", text: "Free revision if needed — no questions asked" },
+                    { time: "Your next step", icon: "💬", text: "Send the prepared order message and payment screenshot in WhatsApp" },
+                    { time: "After we receive it", icon: "📋", text: "We verify payment and confirm the agreed scope and timeline" },
+                    { time: "During the project", icon: "⚡", text: "We share progress and answer questions as agreed" },
+                    { time: "At handoff", icon: "✅", text: "You receive the deliverables and the included revision support" },
                   ].map((s, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <span className="text-xl flex-shrink-0">{s.icon}</span>
@@ -2038,7 +1949,7 @@ function OrderPage({ setPage }) {
 
                 <div className="bg-amber-500/10 border border-amber-400/20 rounded-xl p-4">
                   <p className="text-amber-300 text-sm font-mono text-center">
-                    📸 <strong>Important:</strong> Send your payment screenshot on WhatsApp now!
+                    📸 <strong>One last step:</strong> attach your payment screenshot in the WhatsApp chat. Your request is not confirmed until we reply.
                   </p>
                 </div>
 
@@ -2054,9 +1965,9 @@ function OrderPage({ setPage }) {
                     className="px-6 py-3 rounded-xl border border-cyan-500/30 text-cyan-400 font-mono text-sm hover:bg-cyan-500/10 transition-all cursor-pointer">
                     ← Home
                   </button>
-                  <a href={WA_LINK} target="_blank" rel="noreferrer"
+                  <a href={whatsappOrderUrl} target="_blank" rel="noreferrer"
                     className="px-6 py-3 rounded-xl bg-gradient-to-r from-green-500 to-emerald-400 text-white font-bold text-sm shadow-lg transition-all">
-                    💬 Chat on WhatsApp
+                    💬 Open WhatsApp Order
                   </a>
                 </div>
               </div>
@@ -2070,6 +1981,11 @@ function OrderPage({ setPage }) {
 // ─── ROOT APP ─────────────────────────────────────────────────────────────────
 export default function App() {
   const [page, setPage] = useState("home");
+  const [orderSelection, setOrderSelection] = useState(null);
+  const setOrderSelectionAndOpen = (selection) => {
+    setOrderSelection(selection);
+    setPage("order");
+  };
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [page]);
 
@@ -2091,9 +2007,9 @@ export default function App() {
       <AnimatedBackground />
       <Nav page={page} setPage={setPage} />
       <main style={{ position: "relative", zIndex: 1 }}>
-        {page === "home"   && <HomePage setPage={setPage} />}
+        {page === "home"   && <HomePage setPage={setPage} onOrder={setOrderSelectionAndOpen} />}
         {page === "resume" && <ResumeBuilder />}
-        {page === "order"  && <OrderPage setPage={setPage} />}
+        {page === "order"  && <OrderPage setPage={setPage} initialSelection={orderSelection} />}
       </main>
       <Footer setPage={setPage} />
     </div>
