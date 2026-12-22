@@ -744,6 +744,59 @@ function CTA({ setPage }) {
   );
 }
 
+// ─── DISCOUNT OFFER ───────────────────────────────────────────────────────────
+const OFFER_END = new Date("2026-12-31T23:59:59+05:30").getTime();
+
+function useOfferTimeLeft() {
+  const [left, setLeft] = useState(() => Math.max(0, OFFER_END - Date.now()));
+  useEffect(() => {
+    const id = setInterval(() => setLeft(Math.max(0, OFFER_END - Date.now())), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return left;
+}
+
+function DiscountCountdown() {
+  const left = useOfferTimeLeft();
+  if (!left) return null;
+  const s = Math.floor(left / 1000);
+  const units = [
+    ["Days", Math.floor(s / 86400)],
+    ["Hours", Math.floor(s / 3600) % 24],
+    ["Mins", Math.floor(s / 60) % 60],
+    ["Secs", s % 60],
+  ];
+  return (
+    <div className="relative z-10 px-4" style={{ paddingTop: 96 }}>
+      <div className="max-w-3xl mx-auto rounded-2xl border border-amber-400/40 bg-amber-500/10 backdrop-blur-xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <button onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })}
+          className="text-center sm:text-left cursor-pointer">
+          <span className="block text-amber-300 font-black text-sm" style={{ fontFamily: "'Orbitron', monospace" }}>🔥 Special discount prices</span>
+          <span className="block text-slate-300 text-xs mt-1">Offer ends 31 December 2026</span>
+        </button>
+        <div className="flex gap-2" role="timer">
+          {units.map(([label, value]) => (
+            <div key={label} className="w-14 rounded-xl bg-[#050b18]/80 border border-amber-400/20 py-2 text-center">
+              <div className="text-white font-black text-lg" style={{ fontFamily: "'Orbitron', monospace" }}>{String(value).padStart(2, "0")}</div>
+              <div className="text-slate-400 text-[10px]">{label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DiscountTag({ className = "" }) {
+  const left = useOfferTimeLeft();
+  if (!left) return null;
+  return (
+    <span className={`inline-block self-center px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold text-center ${className}`}>
+      🏷️ Special discount till 31 Dec
+    </span>
+  );
+}
+
 // ─── PRICING ──────────────────────────────────────────────────────────────────
 const BUNDLES = [
   {
@@ -900,6 +953,7 @@ function Pricing({ setPage, onOrder }) {
                         <div className="flex items-end gap-2 justify-center">
                           <span className="text-5xl font-black text-white" style={{ fontFamily: "'Orbitron', monospace" }}>{b.price}</span>
                         </div>
+                        <DiscountTag className="mt-2" />
                       </div>
                       <button onClick={() => onOrder({ service: b.orderKey })}
                         className="w-full px-8 py-4 rounded-2xl text-white font-black tracking-widest uppercase text-sm shadow-2xl shadow-rose-500/30 hover:shadow-rose-500/60 hover:-translate-y-1 transition-all cursor-pointer"
@@ -928,6 +982,7 @@ function Pricing({ setPage, onOrder }) {
                 <div className="flex items-end gap-2 mb-5">
                   <span className="text-4xl font-black text-white" style={{ fontFamily: "'Orbitron', monospace" }}>{b.price}</span>
                 </div>
+                <DiscountTag className="mb-5" />
                 <div className="h-px bg-white/5 mb-5" />
                 <ul className="space-y-2.5 mb-6 flex-1">
                   {b.includes.map((item, j) => (
@@ -966,6 +1021,7 @@ function Pricing({ setPage, onOrder }) {
                   <div key={ti} className="bg-[#0a1428]/70 border border-cyan-500/15 rounded-2xl p-5 lg:p-6 flex flex-col hover:-translate-y-1 transition-all">
                     <span className="text-xs font-mono text-slate-500 tracking-widest uppercase mb-2">{tier.t}</span>
                     <span className="text-2xl lg:text-3xl font-black text-white mb-4" style={{ fontFamily: "'Orbitron', monospace" }}>{tier.p}</span>
+                    <DiscountTag className="mb-4" />
                     <button onClick={() => onOrder({ service: svc.orderKey, tier: tier.t })}
                       className="mt-auto w-full py-2.5 rounded-xl border border-cyan-500/25 text-cyan-400 text-xs font-mono tracking-widest uppercase hover:bg-cyan-500/10 hover:border-cyan-400 transition-all cursor-pointer">
                       Order →
@@ -2007,6 +2063,7 @@ export default function App() {
       <AnimatedBackground />
       <Nav page={page} setPage={setPage} />
       <main style={{ position: "relative", zIndex: 1 }}>
+        {page === "home"   && <DiscountCountdown />}
         {page === "home"   && <HomePage setPage={setPage} onOrder={setOrderSelectionAndOpen} />}
         {page === "resume" && <ResumeBuilder />}
         {page === "order"  && <OrderPage setPage={setPage} initialSelection={orderSelection} />}
